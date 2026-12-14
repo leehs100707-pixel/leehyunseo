@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FC STUDIO — Play The Beautiful Game.</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Fonts: Inter & Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            page: '#F8F8F8',
+            surface: '#EDEDED',
+            surfaceHover: '#E4E4E7',
+            ink: '#111111',
+            muted: '#9E9E9E',
+            body: '#757575',
+            line: '#E5E5EA',
+          },
+          boxShadow: {
+            pill: '0 8px 24px rgba(0, 0, 0, 0.06)',
+            pillHover: '0 12px 30px rgba(0, 0, 0, 0.11)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F8F8;
+      color: #111111;
+      font-family: 'Inter', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Pill Button Micro-interaction */
+    .pill-btn {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.2s ease;
+    }
+    .pill-btn:hover {
+      transform: translateY(-2px);
+      background-color: #FFFFFF;
+    }
+    .pill-btn .arrow-icon {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pill-btn:hover .arrow-icon {
+      transform: translate(2px, -2px);
+    }
+
+    /* Subtle floating animation for Hero Studio Match Ball */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(1.2deg); }
+    }
+    .hero-ball-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Card hover lift */
+    .product-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      background-color: #E4E4E7;
+    }
+    .product-card:hover .card-graphic {
+      transform: scale(1.04);
+    }
+    .card-graphic {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Bottom Banner Wave Pattern */
+    .wave-banner {
+      background: linear-gradient(135deg, #EDEDED 0%, #F4F4F6 50%, #E6E6E9 100%);
+      position: relative;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-page text-ink selection:bg-ink selection:text-white">
+
+  <!-- =========================================================
+       1. TOP NAVIGATION (GNB)
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-page/85 backdrop-blur-md border-b border-line">
+    <div class="max-w-[1200px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+      <!-- Brand Minimal Mark (Left) -->
+      <a href="#" class="text-[12px] font-semibold tracking-[0.14em] uppercase text-ink flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-ink inline-block"></span>
+        <span>FC STUDIO</span>
+      </a>
+
+      <!-- Centered Navigation Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-9">
+        <a href="#editions" class="text-[12px] font-medium tracking-[0.04em] text-[#333333] hover:text-ink transition-colors">게임 모드</a>
+        <a href="#feature-01" class="text-[12px] font-medium tracking-[0.04em] text-[#333333] hover:text-ink transition-colors">하이퍼모션</a>
+        <a href="#feature-02" class="text-[12px] font-medium tracking-[0.04em] text-[#333333] hover:text-ink transition-colors">얼티밋 팀</a>
+        <a href="#feature-03" class="text-[12px] font-medium tracking-[0.04em] text-[#333333] hover:text-ink transition-colors">스타디움</a>
+        <a href="#cta-banner" class="text-[12px] font-medium tracking-[0.04em] text-[#333333] hover:text-ink transition-colors">새소식</a>
+      </nav>
+
+      <!-- Right Action: Minimalist Match Bag / Football Icon & Mobile Menu -->
+      <div class="flex items-center gap-3">
+        <button onclick="openModal('preorder', '얼티밋 에디션', '₩119,000')" aria-label="사전 예약 장바구니" class="p-2 rounded-full hover:bg-surface transition-colors relative">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l1 13H5L6 7z"></path>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span class="w-1.5 h-1.5 rounded-full bg-ink absolute top-2 right-2"></span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-full hover:bg-surface transition-colors" aria-label="메뉴 열기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round">
+            <line x1="4" y1="8" x2="20" y2="8"></line>
+            <line x1="4" y1="16" x2="20" y2="16"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobileNav" class="hidden md:hidden bg-page border-b border-line px-6 py-5 space-y-4">
+      <a href="#editions" class="block text-[13px] font-medium text-ink">게임 모드</a>
+      <a href="#feature-01" class="block text-[13px] font-medium text-ink">하이퍼모션</a>
+      <a href="#feature-02" class="block text-[13px] font-medium text-ink">얼티밋 팀</a>
+      <a href="#feature-03" class="block text-[13px] font-medium text-ink">스타디움</a>
+      <a href="#cta-banner" class="block text-[13px] font-medium text-ink">새소식</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. HERO SECTION (Asymmetric 2-Column)
+  ========================================================== -->
+  <section class="w-full bg-[#F3F4F6] border-b border-line/60 overflow-hidden">
+    <div class="max-w-[1200px] mx-auto px-6 md:px-10 py-20 md:py-28 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      
+      <!-- Left Column: Two-Tone Typographic Headline & Pill CTA -->
+      <div class="lg:col-span-6 space-y-8 text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-line text-[11px] font-medium tracking-[0.02em] text-body">
+          <span class="w-1.5 h-1.5 rounded-full bg-ink"></span>
+          <span>차세대 풋볼 시뮬레이션</span>
+        </div>
+
+        <h1 class="text-[40px] sm:text-[50px] lg:text-[58px] leading-[1.14] tracking-[-0.03em] break-keep">
+          <span class="block font-semibold text-ink">완벽한 플레이의 시작.</span>
+          <span class="block font-normal text-muted mt-1.5">챔피언을 위해 설계되다.</span>
+        </h1>
+
+        <p class="text-[15px] text-body leading-[1.68] max-w-md font-normal break-keep">
+          정밀한 물리 엔진과 11대11 실사 모션 캡처가 결합된 차세대 풋볼 시뮬레이션. 그라운드 위의 모든 순간을 완벽하게 통제하세요.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <button onclick="openModal('trailer')" class="pill-btn inline-flex items-center gap-3.5 bg-white text-ink text-[13px] font-medium px-7 py-3.5 rounded-full shadow-pill hover:shadow-pillHover cursor-pointer">
+            <span>트레일러 보기</span>
+            <span class="arrow-icon text-[13px] leading-none">↗</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Studio-Lit Minimalist Silver/White Official Match Ball -->
+      <div class="lg:col-span-6 flex flex-col items-center justify-center relative">
+        <div class="relative w-[300px] h-[300px] sm:w-[390px] sm:h-[390px] lg:w-[440px] lg:h-[440px] flex items-center justify-center hero-ball-float">
+          <!-- Studio Ambient Glow -->
+          <div class="absolute inset-6 rounded-full bg-gradient-to-tr from-[#D9DADF] via-white to-[#FFFFFF] opacity-85 blur-2xl"></div>
+
+          <!-- High-Precision SVG 3D Studio Match Ball -->
+          <svg viewBox="0 0 400 400" class="w-full h-full relative z-10 drop-shadow-[0_24px_32px_rgba(0,0,0,0.12)]" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="ballSphere" cx="35%" cy="28%" r="68%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="45%" stop-color="#F1F2F4" />
+                <stop offset="82%" stop-color="#D4D6DC" />
+                <stop offset="100%" stop-color="#B5B8C0" />
+              </radialGradient>
+
+              <linearGradient id="silverPanel" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E4E5E9" />
+                <stop offset="50%" stop-color="#C8CBD2" />
+                <stop offset="100%" stop-color="#9EA2AC" />
+              </linearGradient>
+
+              <linearGradient id="seamStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#7D808A" stop-opacity="0.6" />
+              </linearGradient>
+
+              <clipPath id="sphereClip">
+                <circle cx="200" cy="190" r="158" />
+              </clipPath>
+            </defs>
+
+            <circle cx="200" cy="190" r="158" fill="url(#ballSphere)" />
+
+            <g clip-path="url(#sphereClip)">
+              <polygon points="200,132 248,166 230,222 170,222 152,166" fill="url(#silverPanel)" stroke="url(#seamStroke)" stroke-width="2" />
+              <polygon points="200,132 162,72 238,72" fill="#EAECEF" stroke="url(#seamStroke)" stroke-width="1.8" opacity="0.85" />
+              <polygon points="152,166 94,142 112,84 162,72" fill="#DCDFE5" stroke="url(#seamStroke)" stroke-width="1.8" opacity="0.85" />
+              <polygon points="248,166 306,142 288,84 238,72" fill="#D2D5DC" stroke="url(#seamStroke)" stroke-width="1.8" opacity="0.85" />
+              <polygon points="170,222 126,276 82,226 94,142 152,166" fill="#CFD2D9" stroke="url(#seamStroke)" stroke-width="1.8" opacity="0.8" />
+              <polygon points="230,222 274,276 318,226 306,142 248,166" fill="#C4C7D0" stroke="url(#seamStroke)" stroke-width="1.8" opacity="0.8" />
+              <polygon points="170,222 230,222 252,292 200,324 148,292" fill="#B9BCC6" stroke="url(#seamStroke)" stroke-width="1.8" opacity="0.85" />
+
+              <text x="200" y="182" text-anchor="middle" fill="#555861" font-family="Inter, sans-serif" font-size="8" font-weight="600" letter-spacing="2.5">OFFICIAL MATCH</text>
+              <text x="200" y="194" text-anchor="middle" fill="#7B7E88" font-family="Inter, sans-serif" font-size="6" font-weight="500" letter-spacing="1.5">AERODYNAMIC PRO</text>
+              
+              <circle cx="200" cy="190" r="157" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.65" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Realistic Ground Contact Shadow -->
+        <div class="w-48 sm:w-64 h-5 rounded-full bg-black/15 blur-md -mt-4"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. ZIG-ZAG FEATURE SECTIONS (01 - 03)
+  ========================================================== -->
+  <main class="max-w-[1200px] mx-auto px-6 md:px-10 py-24 md:py-32 space-y-28 md:space-y-36">
+
+    <!-- FEATURE 01: Image Left (58%) / Text Right (35%) -->
+    <section id="feature-01" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <!-- Visual Container -->
+      <div class="lg:col-span-7 bg-surface rounded-[16px] p-8 sm:p-12 aspect-[16/10] flex items-center justify-center relative overflow-hidden">
+        <svg viewBox="0 0 600 360" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="30" width="520" height="300" rx="12" fill="#F8F8F8" stroke="#DCDCE0" stroke-width="1.5" />
+          <line x1="300" y1="30" x2="300" y2="330" stroke="#DCDCE0" stroke-width="1.5" />
+          <circle cx="300" cy="180" r="48" fill="none" stroke="#DCDCE0" stroke-width="1.5" />
+          <circle cx="300" cy="180" r="3" fill="#9E9E9E" />
+          <rect x="40" y="105" width="75" height="150" fill="none" stroke="#DCDCE0" stroke-width="1.5" />
+          <rect x="485" y="105" width="75" height="150" fill="none" stroke="#DCDCE0" stroke-width="1.5" />
+
+          <!-- Motion Capture Vector Nodes & Passing Lanes -->
+          <path d="M140,120 Q220,95 290,155 T445,140" fill="none" stroke="#111111" stroke-width="1.75" stroke-dasharray="4 4" />
+          <path d="M165,245 Q260,220 355,210 T470,185" fill="none" stroke="#9E9E9E" stroke-width="1.5" />
+
+          <g fill="#111111">
+            <circle cx="140" cy="120" r="6" />
+            <circle cx="290" cy="155" r="7" />
+            <circle cx="445" cy="140" r="6" />
+            <circle cx="215" cy="195" r="5" />
+          </g>
+          <circle cx="290" cy="155" r="16" fill="none" stroke="#111111" stroke-width="1" opacity="0.35" />
+
+          <g fill="#9E9E9E">
+            <circle cx="255" cy="125" r="5" />
+            <circle cx="345" cy="165" r="5" />
+            <circle cx="410" cy="195" r="5" />
+            <circle cx="470" cy="185" r="5" />
+          </g>
+
+          <rect x="58" y="46" width="144" height="26" rx="13" fill="#FFFFFF" />
+          <text x="130" y="63" text-anchor="middle" fill="#111111" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">VOLUMETRIC 11v11 DATA</text>
+        </svg>
+      </div>
+
+      <!-- Text Block -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="text-[36px] font-normal text-ink tracking-[-0.02em] leading-none">01</div>
+        <h2 class="text-[24px] sm:text-[28px] font-medium text-ink tracking-[-0.02em] leading-[1.3] break-keep">
+          하이퍼모션 V 엔진
+        </h2>
+        <p class="text-[14px] sm:text-[15px] text-body leading-[1.68] break-keep">
+          실제 경기의 데이터를 그대로. 11대11 풀 매치 모션 캡처로 구현된 압도적인 리얼리즘. 수백만 프레임의 실제 프로 경기 데이터를 학습해 선수 고유의 주법과 슈팅 폼을 재현합니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- FEATURE 02: Text Left (35%) / Image Right (58%) -->
+    <section id="feature-02" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <!-- Text Block -->
+      <div class="lg:col-span-5 space-y-4 order-2 lg:order-1">
+        <div class="text-[36px] font-normal text-ink tracking-[-0.02em] leading-none">02</div>
+        <h2 class="text-[24px] sm:text-[28px] font-medium text-ink tracking-[-0.02em] leading-[1.3] break-keep">
+          정밀한 전술과 볼 컨트롤
+        </h2>
+        <p class="text-[14px] sm:text-[15px] text-body leading-[1.68] break-keep">
+          당신만의 전술, 완벽한 빌드업. 세밀한 볼 컨트롤과 지능적인 AI 움직임으로 승부를 결정지으세요. 회전, 공기 저항, 잔디 마찰력까지 정밀하게 계산된 볼 물리 엔진을 경험할 수 있습니다.
+        </p>
+      </div>
+
+      <!-- Visual Container -->
+      <div class="lg:col-span-7 bg-surface rounded-[16px] p-8 sm:p-12 aspect-[16/10] flex items-center justify-center order-1 lg:order-2 relative overflow-hidden">
+        <svg viewBox="0 0 600 340" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="layerMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="50%" stop-color="#D4D6DC" />
+              <stop offset="100%" stop-color="#A6A9B2" />
+            </linearGradient>
+            <linearGradient id="layerDark" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#4A4D54" />
+              <stop offset="100%" stop-color="#1E2024" />
+            </linearGradient>
+          </defs>
+
+          <line x1="70" y1="170" x2="530" y2="170" stroke="#D2D2D7" stroke-width="1" stroke-dasharray="3 3" />
+
+          <path d="M125,85 C85,115 85,225 125,255 C110,220 110,120 125,85 Z" fill="url(#layerMetal)" stroke="#B0B3BC" stroke-width="1.5" />
+          <ellipse cx="175" cy="170" rx="14" ry="76" fill="none" stroke="#8E919B" stroke-width="4" />
+          <ellipse cx="235" cy="170" rx="18" ry="64" fill="url(#layerDark)" />
+          <ellipse cx="239" cy="170" rx="12" ry="48" fill="none" stroke="#9E9E9E" stroke-width="1.5" />
+
+          <rect x="290" y="132" width="20" height="76" rx="8" fill="url(#layerMetal)" stroke="#8E919B" stroke-width="1.5" />
+          <circle cx="300" cy="170" r="7" fill="#111111" />
+
+          <ellipse cx="365" cy="170" rx="18" ry="64" fill="url(#layerDark)" />
+          <ellipse cx="361" cy="170" rx="10" ry="42" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.5" />
+          <ellipse cx="425" cy="170" rx="14" ry="76" fill="none" stroke="#B0B3BC" stroke-width="4" />
+          <path d="M475,85 C515,115 515,225 475,255 C490,220 490,120 475,85 Z" fill="url(#layerMetal)" stroke="#B0B3BC" stroke-width="1.5" />
+
+          <text x="125" y="285" text-anchor="middle" fill="#757575" font-family="Inter, sans-serif" font-size="9" font-weight="500">MICRO-SHELL</text>
+          <text x="300" y="285" text-anchor="middle" fill="#111111" font-family="Inter, sans-serif" font-size="9" font-weight="600">PHYSICS CORE v4</text>
+          <text x="475" y="285" text-anchor="middle" fill="#757575" font-family="Inter, sans-serif" font-size="9" font-weight="500">AERO-SEAM</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- FEATURE 03: Image Left (58%) / Text Right (35%) -->
+    <section id="feature-03" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <!-- Visual Container -->
+      <div class="lg:col-span-7 bg-surface rounded-[16px] p-8 sm:p-12 aspect-[16/10] flex items-center justify-center relative overflow-hidden">
+        <svg viewBox="0 0 600 360" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="stadiumRoof" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="60%" stop-color="#E2E4E9" />
+              <stop offset="100%" stop-color="#C8CBD3" />
+            </linearGradient>
+            <linearGradient id="stadiumBowl" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#B8BBC4" />
+              <stop offset="100%" stop-color="#E8E9ED" />
+            </linearGradient>
+          </defs>
+
+          <ellipse cx="300" cy="215" rx="225" ry="105" fill="#000000" opacity="0.06" />
+          <ellipse cx="300" cy="180" rx="220" ry="112" fill="url(#stadiumRoof)" stroke="#FFFFFF" stroke-width="2" />
+          <ellipse cx="300" cy="182" rx="176" ry="86" fill="url(#stadiumBowl)" />
+          <ellipse cx="300" cy="184" rx="152" ry="72" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.6" />
+          <ellipse cx="300" cy="186" rx="130" ry="60" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.4" />
+
+          <rect x="195" y="142" width="210" height="88" rx="4" fill="#F8F8F8" stroke="#D0D2D8" stroke-width="1.5" />
+          <line x1="300" y1="142" x2="300" y2="230" stroke="#D0D2D8" stroke-width="1.2" />
+          <circle cx="300" cy="186" r="16" fill="none" stroke="#D0D2D8" stroke-width="1.2" />
+          <rect x="195" y="164" width="26" height="44" fill="none" stroke="#D0D2D8" stroke-width="1.2" />
+          <rect x="379" y="164" width="26" height="44" fill="none" stroke="#D0D2D8" stroke-width="1.2" />
+
+          <line x1="120" y1="125" x2="195" y2="150" stroke="#FFFFFF" stroke-width="1.2" opacity="0.8" />
+          <line x1="480" y1="125" x2="405" y2="150" stroke="#FFFFFF" stroke-width="1.2" opacity="0.8" />
+          <line x1="120" y1="235" x2="195" y2="222" stroke="#FFFFFF" stroke-width="1.2" opacity="0.8" />
+          <line x1="480" y1="235" x2="405" y2="222" stroke="#FFFFFF" stroke-width="1.2" opacity="0.8" />
+
+          <rect x="218" y="44" width="164" height="26" rx="13" fill="#FFFFFF" />
+          <text x="300" y="61" text-anchor="middle" fill="#111111" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">100+ LICENSED ARENAS</text>
+        </svg>
+      </div>
+
+      <!-- Text Block -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="text-[36px] font-normal text-ink tracking-[-0.02em] leading-none">03</div>
+        <h2 class="text-[24px] sm:text-[28px] font-medium text-ink tracking-[-0.02em] leading-[1.3] break-keep">
+          글로벌 스타디움의 열기
+        </h2>
+        <p class="text-[14px] sm:text-[15px] text-body leading-[1.68] break-keep">
+          전 세계 100개 이상의 공식 라이선스 구장과 응원 함성, 실제 그라운드의 열기를 그대로. 시간대별 자연광 조명과 입체 음향 사운드스케이프로 현장의 전율을 전달합니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. 4-COLUMN EDITION & MODE SHOWCASE GRID
+    ========================================================== -->
+    <section id="editions" class="pt-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        
+        <!-- Card 1: Standard Edition -->
+        <div onclick="openModal('preorder', '스탠다드 에디션', '₩79,000')" class="product-card bg-surface rounded-[16px] p-7 flex flex-col items-center justify-between cursor-pointer">
+          <div class="w-full aspect-square flex items-center justify-center">
+            <svg viewBox="0 0 160 160" class="w-36 h-36 card-graphic" xmlns="http://www.w3.org/2000/svg">
+              <rect x="34" y="20" width="92" height="120" rx="12" fill="#FFFFFF" stroke="#DCDCE0" stroke-width="1.5" />
+              <circle cx="80" cy="76" r="26" fill="#F3F4F6" stroke="#D2D4DC" stroke-width="1.5" />
+              <circle cx="80" cy="76" r="7" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5" />
+              <text x="80" y="122" text-anchor="middle" fill="#111111" font-family="Inter, sans-serif" font-size="8" font-weight="600" letter-spacing="1.5">STANDARD</text>
+            </svg>
+          </div>
+          <div class="text-center mt-2">
+            <h3 class="text-[14px] font-medium text-ink">스탠다드 에디션</h3>
+            <p class="text-[13px] text-body mt-0.5">₩79,000</p>
+          </div>
+        </div>
+
+        <!-- Card 2: Ultimate Edition -->
+        <div onclick="openModal('preorder', '얼티밋 에디션', '₩119,000')" class="product-card bg-surface rounded-[16px] p-7 flex flex-col items-center justify-between cursor-pointer">
+          <div class="w-full aspect-square flex items-center justify-center">
+            <svg viewBox="0 0 160 160" class="w-36 h-36 card-graphic" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="steelbook" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3A3C42" />
+                  <stop offset="50%" stop-color="#1A1B1E" />
+                  <stop offset="100%" stop-color="#111111" />
+                </linearGradient>
+              </defs>
+              <rect x="34" y="20" width="92" height="120" rx="12" fill="url(#steelbook)" />
+              <circle cx="80" cy="76" r="24" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.8" />
+              <polygon points="80,62 93,72 88,87 72,87 67,72" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.8" />
+              <text x="80" y="122" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="8" font-weight="600" letter-spacing="1.5">ULTIMATE</text>
+            </svg>
+          </div>
+          <div class="text-center mt-2">
+            <h3 class="text-[14px] font-medium text-ink">얼티밋 에디션</h3>
+            <p class="text-[13px] text-body mt-0.5">₩119,000</p>
+          </div>
+        </div>
+
+        <!-- Card 3: Career Mode -->
+        <div onclick="openModal('mode', '커리어 모드', '감독 및 선수 커리어')" class="product-card bg-surface rounded-[16px] p-7 flex flex-col items-center justify-between cursor-pointer">
+          <div class="w-full aspect-square flex items-center justify-center">
+            <svg viewBox="0 0 160 160" class="w-36 h-36 card-graphic" xmlns="http://www.w3.org/2000/svg">
+              <rect x="30" y="34" width="100" height="92" rx="14" fill="#FFFFFF" stroke="#DCDCE0" stroke-width="1.5" />
+              <circle cx="52" cy="80" r="4" fill="#111111" />
+              <circle cx="72" cy="56" r="4" fill="#111111" />
+              <circle cx="72" cy="104" r="4" fill="#111111" />
+              <circle cx="98" cy="68" r="4" fill="#111111" />
+              <circle cx="98" cy="92" r="4" fill="#111111" />
+              <path d="M52,80 L72,56 L98,68 M52,80 L72,104 L98,92" fill="none" stroke="#9E9E9E" stroke-width="1.2" stroke-dasharray="2 2" />
+            </svg>
+          </div>
+          <div class="text-center mt-2">
+            <h3 class="text-[14px] font-medium text-ink">커리어 모드</h3>
+            <p class="text-[13px] text-body mt-0.5">감독 및 선수 커리어</p>
+          </div>
+        </div>
+
+        <!-- Card 4: Clubs & VOLTA -->
+        <div onclick="openModal('mode', '클럽 & 볼타 풋볼', '스트리트 풋볼')" class="product-card bg-surface rounded-[16px] p-7 flex flex-col items-center justify-between cursor-pointer">
+          <div class="w-full aspect-square flex items-center justify-center">
+            <svg viewBox="0 0 160 160" class="w-36 h-36 card-graphic" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="80" cy="80" r="46" fill="#FFFFFF" stroke="#DCDCE0" stroke-width="1.5" />
+              <circle cx="80" cy="80" r="32" fill="none" stroke="#111111" stroke-width="1.5" />
+              <path d="M58,88 C66,70 94,70 102,88" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" />
+              <circle cx="80" cy="64" r="5" fill="#111111" />
+            </svg>
+          </div>
+          <div class="text-center mt-2">
+            <h3 class="text-[14px] font-medium text-ink">클럽 &amp; 볼타 풋볼</h3>
+            <p class="text-[13px] text-body mt-0.5">스트리트 풋볼</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. BOTTOM FULL-WIDTH ROUNDED CTA BANNER
+    ========================================================== -->
+    <section id="cta-banner" class="wave-banner rounded-[16px] px-8 py-12 sm:px-14 sm:py-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-60" viewBox="0 0 1200 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,180 C320,240 580,60 1200,140 L1200,260 L0,260 Z" fill="#FFFFFF" opacity="0.45" />
+        <path d="M0,210 C420,120 780,250 1200,170 L1200,260 L0,260 Z" fill="#E2E3E7" opacity="0.5" />
+      </svg>
+
+      <div class="relative z-10 space-y-2.5 break-keep">
+        <h2 class="text-[26px] sm:text-[32px] font-medium text-ink tracking-[-0.02em] leading-[1.25]">
+          그라운드 위로 나아가,<br />당신만의 역사를 쓰세요.
+        </h2>
+        <p class="text-[13px] sm:text-[14px] text-body">
+          지금 사전 예약하고 얼리 액세스 및 한정판 아이콘 보상을 만나보세요.
+        </p>
+      </div>
+
+      <div class="relative z-10">
+        <button onclick="openModal('preorder', '얼티밋 에디션', '₩119,000')" class="pill-btn inline-flex items-center gap-3.5 bg-white text-ink text-[13px] font-medium px-7 py-3.5 rounded-full shadow-pill hover:shadow-pillHover cursor-pointer">
+          <span>사전 예약하기</span>
+          <span class="arrow-icon text-[13px] leading-none">↗</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       6. MINIMALIST FOOTER
+  ========================================================== -->
+  <footer class="border-t border-line bg-page">
+    <div class="max-w-[1200px] mx-auto px-6 md:px-10 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+      
+      <!-- Left Links -->
+      <div class="flex flex-wrap items-center justify-center gap-6 text-[12px] font-medium text-[#333333]">
+        <a href="#feature-01" class="hover:text-ink transition-colors">게임 소개</a>
+        <a href="#editions" class="hover:text-ink transition-colors">토너먼트</a>
+        <a href="#feature-02" class="hover:text-ink transition-colors">패치 노트</a>
+        <a href="#cta-banner" class="hover:text-ink transition-colors">고객지원</a>
+      </div>
+
+      <!-- Center Social Icons -->
+      <div class="flex items-center gap-5 text-ink">
+        <a href="#cta-banner" aria-label="X" class="opacity-75 hover:opacity-100 transition-opacity">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+        <a href="#cta-banner" aria-label="Instagram" class="opacity-75 hover:opacity-100 transition-opacity">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="#cta-banner" aria-label="YouTube" class="opacity-75 hover:opacity-100 transition-opacity">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Right Legal Links -->
+      <div class="flex items-center gap-6 text-[12px] font-medium text-[#333333]">
+        <a href="#cta-banner" class="hover:text-ink transition-colors">개인정보처리방침</a>
+        <a href="#cta-banner" class="hover:text-ink transition-colors">이용약관</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       7. INTERACTIVE MODAL (Trailer & Pre-Order Quick View)
+  ========================================================== -->
+  <div id="interactiveModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+    <div id="modalContainer" class="bg-white rounded-[20px] max-w-lg w-full p-7 sm:p-9 shadow-2xl border border-line relative transition-all">
+      <button onclick="closeModal()" aria-label="창 닫기" class="absolute top-6 right-6 z-20 w-8 h-8 rounded-full bg-surface flex items-center justify-center text-ink hover:bg-surfaceHover transition-colors cursor-pointer">
+        ✕
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('hidden');
+    });
+
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileNav.classList.add('hidden'));
+    });
+
+    const modal = document.getElementById('interactiveModal');
+    const modalContainer = document.getElementById('modalContainer');
+    const modalBody = document.getElementById('modalBody');
+
+    // Real Footage & Photo Trailer State
+    let trailerTimer = null;
+    let isTrailerPaused = false;
+    let trailerElapsed = 0;
+    const totalDuration = 15;
+
+    // Real Stadium Pitch Photo + Real Full-Body Match Action Photos of Messi & Ronaldo (Wikimedia Commons)
+    const REAL_STADIUM_BG = 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Camp_Nou_aerial_%28cropped%29.jpg/1280px-Camp_Nou_aerial_%28cropped%29.jpg';
+    const REAL_MESSI_IMG = 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Lionel_Messi_20180626.jpg/640px-Lionel_Messi_20180626.jpg';
+    const REAL_RONALDO_IMG = 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Cristiano_Ronaldo_playing_for_Al_Nassr_FC_against_Persepolis%2C_September_2023_%28cropped%29.jpg/640px-Cristiano_Ronaldo_playing_for_Al_Nassr_FC_against_Persepolis%2C_September_2023_%28cropped%29.jpg';
+
+    function stopTrailerEngine() {
+      if (trailerTimer) {
+        clearInterval(trailerTimer);
+        trailerTimer = null;
+      }
+      isTrailerPaused = false;
+      trailerElapsed = 0;
+    }
+
+    function startRealMatchTrailer() {
+      stopTrailerEngine();
+      const subtitleEl = document.getElementById('trailerSubtitle');
+      const telemetryEl = document.getElementById('trailerTelemetry');
+      const progressEl = document.getElementById('trailerProgress');
+      const timecodeEl = document.getElementById('trailerTimecode');
+      const ronaldoCard = document.getElementById('realRonaldoCard');
+      const messiCard = document.getElementById('realMessiCard');
+      const ballEl = document.getElementById('realCurledBall');
+      const goalBadge = document.getElementById('realGoalBadge');
+      const curlSvg = document.getElementById('curlPathSvg');
+
+      const scenes = [
+        { end: 4.5, sub: "SCENE 01 — 그라운드 위 실제 사람 L. MESSI (#10) vs C. RONALDO (#7) 순간 경합!", tel: "LIVE PITCH ACTION | MESSI vs RONALDO DUEL" },
+        { end: 9.0, sub: "SCENE 02 — 실제 메시의 시그니처 왼발 감아차기 — 골인(GOAL)!", tel: "FINESSE CURL SHOT | TOP CORNER GOAL!" },
+        { end: 12.5, sub: "SCENE 03 — 실제 경기 모션 데이터 기반 하이퍼모션 V 엔진", tel: "11v11 REAL-TIME TACTICAL ENGINE" },
+        { end: 15.0, sub: "FC STUDIO — 챔피언을 위해 설계되다.", tel: "4K 60FPS HYPERMOTION V" }
+      ];
+
+      trailerTimer = setInterval(() => {
+        if (isTrailerPaused) return;
+        trailerElapsed = (trailerElapsed + 0.05) % totalDuration;
+
+        if (progressEl) progressEl.style.width = `${(trailerElapsed / totalDuration) * 100}%`;
+        if (timecodeEl) {
+          const sec = String(Math.floor(trailerElapsed)).padStart(2, '0');
+          timecodeEl.textContent = `00:${sec} / 00:15`;
+        }
+
+        const currentScene = scenes.find(s => trailerElapsed < s.end) || scenes[scenes.length - 1];
+        if (subtitleEl && subtitleEl.textContent !== currentScene.sub) subtitleEl.textContent = currentScene.sub;
+        if (telemetryEl && telemetryEl.textContent !== currentScene.tel) telemetryEl.textContent = currentScene.tel;
+
+        if (trailerElapsed < 4.5) {
+          // Scene 1: Real Messi & Real Ronaldo shoulder-to-shoulder duel on the pitch
+          const t = trailerElapsed / 4.5;
+          const clash = Math.sin(t * Math.PI * 5) * 10;
+          if (messiCard) {
+            messiCard.style.transform = `translate(${t * 42 + clash}px, ${-Math.abs(Math.sin(t * Math.PI * 3)) * 10}px) rotate(${Math.sin(t * Math.PI * 4) * 3}deg) scale(${1.05 + t * 0.08})`;
+          }
+          if (ronaldoCard) {
+            ronaldoCard.style.transform = `translate(${-t * 28 - clash}px, ${Math.abs(Math.sin(t * Math.PI * 3)) * 8}px) rotate(${-Math.sin(t * Math.PI * 4) * 3}deg) scale(${1.03 - t * 0.05})`;
+          }
+          if (ballEl) {
+            ballEl.style.opacity = '1';
+            ballEl.style.left = `${37 + t * 11}%`;
+            ballEl.style.top = '78%';
+            ballEl.style.transform = `translate(-50%, -50%) scale(1) rotate(${t * 540}deg)`;
+          }
+          if (curlSvg) curlSvg.style.opacity = '0.35';
+          if (goalBadge) goalBadge.style.opacity = '0';
+        } else if (trailerElapsed < 9.0) {
+          // Scene 2: Messi's Left-Foot Finesse Curl into Top Corner Goal!
+          const t = (trailerElapsed - 4.5) / 4.5;
+          if (messiCard) messiCard.style.transform = `translate(44px, -8px) rotate(-6deg) scale(1.15)`;
+          if (ronaldoCard) ronaldoCard.style.transform = `translate(-32px, 8px) rotate(4deg) scale(0.96)`;
+          if (curlSvg) curlSvg.style.opacity = '0.95';
+
+          // Parabolic banana-kick curve toward top-right goal corner
+          const startX = 48, startY = 78;
+          const endX = 83, endY = 26;
+          const bendX = Math.sin(t * Math.PI) * 15; // Wide outward curl!
+          const curX = startX + (endX - startX) * t + bendX;
+          const curY = startY + (endY - startY) * t - Math.sin(t * Math.PI) * 15;
+
+          if (ballEl) {
+            ballEl.style.opacity = '1';
+            ballEl.style.left = `${curX}%`;
+            ballEl.style.top = `${curY}%`;
+            ballEl.style.transform = `translate(-50%, -50%) scale(${1 - t * 0.44}) rotate(${t * 1440}deg)`;
+          }
+          if (goalBadge) {
+            goalBadge.style.opacity = t > 0.72 ? '1' : '0';
+            goalBadge.style.transform = t > 0.72 ? 'scale(1)' : 'scale(0.85)';
+          }
+        } else {
+          // Scene 3 & 4: Celebration & Showcase
+          if (messiCard) messiCard.style.transform = 'translate(16px, -6px) rotate(0deg) scale(1.08)';
+          if (ronaldoCard) ronaldoCard.style.transform = 'translate(-14px, 0px) rotate(0deg) scale(1.02)';
+          if (ballEl) ballEl.style.opacity = '0';
+          if (curlSvg) curlSvg.style.opacity = '0';
+          if (goalBadge) goalBadge.style.opacity = '1';
+        }
+      }, 50);
+    }
+
+    function toggleTrailerPlay() {
+      const btn = document.getElementById('trailerPlayToggle');
+      isTrailerPaused = !isTrailerPaused;
+      if (btn) btn.textContent = isTrailerPaused ? '▶ 재생' : '❚❚ 일시정지';
+    }
+
+    function switchTrailerSource(mode) {
+      const customWrap = document.getElementById('customVideoWrap');
+      const liveStage = document.getElementById('realPhotoStage');
+      const tabReal = document.getElementById('tabRealStage');
+      const tabVideo = document.getElementById('tabCustomVideo');
+      if (mode === 'video') {
+        isTrailerPaused = true;
+        if (liveStage) liveStage.classList.add('hidden');
+        if (customWrap) customWrap.classList.remove('hidden');
+        if (tabVideo) tabVideo.className = 'px-3 py-1 rounded-full bg-white text-ink text-[11px] font-semibold cursor-pointer';
+        if (tabReal) tabReal.className = 'px-3 py-1 rounded-full bg-white/15 text-white text-[11px] font-medium cursor-pointer';
+      } else {
+        isTrailerPaused = false;
+        if (customWrap) customWrap.classList.add('hidden');
+        if (liveStage) liveStage.classList.remove('hidden');
+        if (tabReal) tabReal.className = 'px-3 py-1 rounded-full bg-white text-ink text-[11px] font-semibold cursor-pointer';
+        if (tabVideo) tabVideo.className = 'px-3 py-1 rounded-full bg-white/15 text-white text-[11px] font-medium cursor-pointer';
+      }
+    }
+
+    function loadLocalVideoFile(input) {
+      const file = input.files && input.files[0];
+      const videoEl = document.getElementById('localMatchVideo');
+      if (file && videoEl) {
+        videoEl.src = URL.createObjectURL(file);
+        videoEl.play();
+      }
+    }
+
+    function openModal(type, title = '', subtitle = '') {
+      stopTrailerEngine();
+      if (type === 'trailer') {
+        modalContainer.classList.remove('max-w-lg');
+        modalContainer.classList.add('max-w-3xl');
+        modalBody.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pr-8">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                <span class="text-[11px] font-semibold tracking-[0.06em] text-body uppercase">REAL MATCH SHOWCASE</span>
+              </div>
+              <div class="flex items-center gap-1.5 bg-ink/90 p-1 rounded-full">
+                <button id="tabRealStage" onclick="switchTrailerSource('real')" class="px-3 py-1 rounded-full bg-white text-ink text-[11px] font-semibold cursor-pointer">실제 메시·호날두 매치</button>
+                <button id="tabCustomVideo" onclick="switchTrailerSource('video')" class="px-3 py-1 rounded-full bg-white/15 text-white text-[11px] font-medium cursor-pointer">내 MP4 영상 넣기</button>
+              </div>
+            </div>
+            <h3 class="text-[20px] sm:text-[23px] font-semibold text-ink tracking-[-0.02em]">실제 메시(#10) vs 호날두(#7) — 그라운드 경합 & 감아차기</h3>
+            
+            <!-- 16:9 Real Pitch & Real Photos Viewport -->
+            <div class="w-full aspect-video rounded-[16px] bg-[#0c1a12] relative overflow-hidden border border-line shadow-inner select-none">
+              
+              <!-- Mode A: Real Stadium Pitch Photo + Real Messi & Ronaldo Full-Body Match Photos -->
+              <div id="realPhotoStage" class="w-full h-full relative overflow-hidden">
+                <!-- Real Grass Stadium Photograph -->
+                <img src="${REAL_STADIUM_BG}" alt="실제 잔디 축구장" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-center scale-105 brightness-95 contrast-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/35 pointer-events-none"></div>
+
+                <!-- Pitch White Lines & Goal Frame -->
+                <svg viewBox="0 0 800 450" class="absolute inset-0 w-full h-full pointer-events-none">
+                  <!-- Stadium Goal Net (Top Right) -->
+                  <g transform="translate(610, 62)">
+                    <rect x="0" y="0" width="135" height="78" fill="rgba(255,255,255,0.16)" stroke="#ffffff" stroke-width="3.5" />
+                    <path d="M0,19 H135 M0,39 H135 M0,59 H135 M27,0 V78 M54,0 V78 M81,0 V78 M108,0 V78" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+                  </g>
+                </svg>
+
+                <!-- Curled Banana-Kick Trajectory SVG -->
+                <svg id="curlPathSvg" viewBox="0 0 800 450" class="absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-300" style="opacity:0.35;">
+                  <path d="M 380 350 Q 590 280 665 115" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="8 6" />
+                </svg>
+
+                <!-- Real Full-Body Match Action Lionel Messi (#10) -->
+                <div id="realMessiCard" class="absolute left-[8%] bottom-[7%] w-[38%] sm:w-[35%] aspect-[3/4] transition-transform duration-150 pointer-events-none">
+                  <div class="absolute -bottom-2 inset-x-6 h-5 rounded-full bg-black/80 blur-md"></div>
+                  <img src="${REAL_MESSI_IMG}" alt="실제 경기 중인 리오넬 메시" onerror="this.src='https://placehold.co/400x530/0284c7/ffffff?text=L.+MESSI+10'" class="w-full h-full object-cover object-top drop-shadow-[0_14px_24px_rgba(0,0,0,0.9)]" style="-webkit-mask-image: radial-gradient(ellipse 66% 84% at 50% 48%, #000 56%, transparent 98%); mask-image: radial-gradient(ellipse 66% 84% at 50% 48%, #000 56%, transparent 98%);" />
+                  <div class="absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-0.5 rounded-full bg-black/75 backdrop-blur-sm border border-sky-400/60 text-white text-[10px] font-bold">
+                    <span class="text-sky-400 mr-1">#10</span>리오넬 메시
+                  </div>
+                </div>
+
+                <!-- Real Full-Body Match Action Cristiano Ronaldo (#7) -->
+                <div id="realRonaldoCard" class="absolute left-[43%] bottom-[9%] w-[36%] sm:w-[33%] aspect-[3/4] transition-transform duration-150 pointer-events-none">
+                  <div class="absolute -bottom-2 inset-x-6 h-5 rounded-full bg-black/80 blur-md"></div>
+                  <img src="${REAL_RONALDO_IMG}" alt="실제 경기 중인 크리스티아누 호날두" onerror="this.src='https://placehold.co/400x530/dc2626/ffffff?text=C.+RONALDO+7'" class="w-full h-full object-cover object-top drop-shadow-[0_14px_24px_rgba(0,0,0,0.9)]" style="-webkit-mask-image: radial-gradient(ellipse 66% 84% at 50% 48%, #000 56%, transparent 98%); mask-image: radial-gradient(ellipse 66% 84% at 50% 48%, #000 56%, transparent 98%);" />
+                  <div class="absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-0.5 rounded-full bg-black/75 backdrop-blur-sm border border-red-400/60 text-white text-[10px] font-bold">
+                    <span class="text-red-400 mr-1">#7</span>크리스티아누 호날두
+                  </div>
+                </div>
+
+                <!-- Flying Official Match Ball -->
+                <div id="realCurledBall" class="absolute w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white shadow-[0_0_18px_rgba(255,255,255,0.95)] border-2 border-slate-900 flex items-center justify-center text-[18px] z-10 pointer-events-none" style="left:37%; top:78%;">
+                  ⚽
+                </div>
+
+                <!-- GOAL! Top-Corner Celebration Badge -->
+                <div id="realGoalBadge" class="absolute top-[13%] right-[6%] px-3.5 py-1.5 rounded-full bg-emerald-500 text-white text-[12px] sm:text-[13px] font-extrabold tracking-wide shadow-lg transition-all duration-300 z-20" style="opacity:0;">
+                  GOAL! 왼발 감아차기 득점
+                </div>
+
+                <!-- Top HUD Overlay -->
+                <div class="absolute top-3 left-3.5 right-3.5 flex items-center justify-between pointer-events-none z-20">
+                  <span id="trailerTelemetry" class="px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-[10px] font-mono text-white/90 border border-white/15">
+                    REAL MATCH FOOTAGE | MESSI vs RONALDO DUEL
+                  </span>
+                  <span id="trailerTimecode" class="px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-[10px] font-mono text-white/90 border border-white/15">
+                    00:00 / 00:15
+                  </span>
+                </div>
+
+                <!-- Bottom Subtitle & Progress Bar Overlay -->
+                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent pt-8 pb-3 px-5 pointer-events-none z-20">
+                  <p id="trailerSubtitle" class="text-white text-[13px] sm:text-[14px] font-medium tracking-[-0.01em] text-center mb-2">
+                    SCENE 01 — 그라운드 위 실제 L. MESSI (#10) vs C. RONALDO (#7) 순간 경합!
+                  </p>
+                  <div class="w-full h-1 bg-white/25 rounded-full overflow-hidden">
+                    <div id="trailerProgress" class="h-full bg-white w-0 transition-all duration-100"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mode B: Upload & Play Your Own Real MP4 Match Video -->
+              <div id="customVideoWrap" class="hidden w-full h-full flex flex-col items-center justify-center bg-black text-white p-4 relative">
+                <video id="localMatchVideo" controls playsinline class="w-full h-full object-contain rounded-lg"></video>
+                <label class="absolute top-3 left-3 px-3.5 py-1.5 rounded-full bg-white/90 text-ink text-[11px] font-semibold cursor-pointer hover:bg-white shadow">
+                  📁 내 컴퓨터/폰에서 실제 경기 영상(.mp4) 선택
+                  <input type="file" accept="video/*" onchange="loadLocalVideoFile(this)" class="hidden" />
+                </label>
+              </div>
+
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <p class="text-[12px] text-body">3D 캐릭터가 아닌 실제 리오넬 메시·크리스티아누 호날두 실사 이미지로 구성된 매치 트레일러입니다.</p>
+              <div class="flex items-center gap-2.5">
+                <button id="trailerPlayToggle" onclick="toggleTrailerPlay()" class="px-4 py-2 rounded-full bg-surface text-ink text-[12px] font-medium hover:bg-surfaceHover transition-colors cursor-pointer">
+                  ❚❚ 일시정지
+                </button>
+                <button onclick="closeModal()" class="px-5 py-2 rounded-full bg-ink text-white text-[12px] font-medium hover:opacity-90 transition-opacity cursor-pointer">
+                  닫기
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (type === 'preorder') {
+        modalContainer.classList.remove('max-w-3xl');
+        modalContainer.classList.add('max-w-lg');
+        modalBody.innerHTML = `
+          <div class="space-y-5">
+            <span class="text-[11px] font-medium tracking-[0.04em] text-body">사전 예약 선택</span>
+            <div>
+              <h3 class="text-[24px] font-semibold text-ink tracking-[-0.02em]">${title}</h3>
+              <p class="text-[16px] font-medium text-body mt-0.5">${subtitle}</p>
+            </div>
+            <div class="bg-page rounded-[14px] p-4 space-y-2.5 text-[13px] text-body border border-line">
+              <div class="flex items-center gap-2.5 text-ink font-medium">
+                <span>✓</span><span>본편 디지털 다운로드 코드 (PS5 / Xbox / PC)</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span>✓</span><span>얼티밋 팀 스타터 팩 및 7일 얼리 액세스 권한</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span>✓</span><span>공식 매치볼 인게임 커스터마이징 아이템</span>
+              </div>
+            </div>
+            <div id="orderConfirmMsg" class="hidden text-[13px] text-ink font-medium bg-surface rounded-[12px] p-3.5 text-center">
+              ✓ 장바구니에 <strong>${title}</strong>이(가) 담겼습니다.
+            </div>
+            <div class="flex items-center justify-end gap-3 pt-1">
+              <button onclick="closeModal()" class="px-5 py-2.5 rounded-full bg-surface text-ink text-[12px] font-medium hover:bg-surfaceHover transition-colors">취소</button>
+              <button onclick="document.getElementById('orderConfirmMsg').classList.remove('hidden')" class="px-6 py-2.5 rounded-full bg-ink text-white text-[12px] font-medium hover:opacity-90 transition-opacity">예약 구매 담기 ↗</button>
+            </div>
+          </div>
+        `;
+      } else {
+        modalContainer.classList.remove('max-w-3xl');
+        modalContainer.classList.add('max-w-lg');
+        modalBody.innerHTML = `
+          <div class="space-y-5">
+            <span class="text-[11px] font-medium tracking-[0.04em] text-body">게임 모드 안내</span>
+            <div>
+              <h3 class="text-[24px] font-semibold text-ink tracking-[-0.02em]">${title}</h3>
+              <p class="text-[14px] text-body mt-0.5">${subtitle}</p>
+            </div>
+            <p class="text-[14px] text-body leading-[1.68] break-keep">
+              나만의 구단을 창단하거나 유망주 선수로 데뷔해 세계 최고의 트로피에 도전하세요. 실시간 전술 시스템과 다이내믹 시즌 이벤트가 매 경기 새로운 스토리를 만들어냅니다.
+            </p>
+            <div class="flex justify-end">
+              <button onclick="closeModal()" class="px-6 py-2.5 rounded-full bg-ink text-white text-[12px] font-medium hover:opacity-90 transition-opacity">확인</button>
+            </div>
+          </div>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      if (type === 'trailer') {
+        requestAnimationFrame(() => startRealMatchTrailer());
+      }
+    }
+
+    function closeModal() {
+      stopTrailerEngine();
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+  </script>
+</body>
+</html>
